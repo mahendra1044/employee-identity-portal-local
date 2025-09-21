@@ -750,6 +750,9 @@ export default function HomePage() {
     return map as Record<SystemKey, boolean>;
   }, [features]);
 
+  const splunkUrl = process.env.NEXT_PUBLIC_SPLUNK_URL || "https://splunk.company.com";
+  const cloudwatchUrl = process.env.NEXT_PUBLIC_CLOUDWATCH_URL || "https://console.aws.amazon.com/cloudwatch/home?region=us-east-1";
+
   // Keep active tab valid when toggles change
   useEffect(() => {
     if (!qaEnabledTabs[qaActive]) {
@@ -1565,8 +1568,24 @@ export default function HomePage() {
         {role === "ops" && hasSearched && (
           <section>
             <Card>
-              <CardHeader>
+              <CardHeader className="flex flex-row items-center justify-between p-6 space-y-0">
                 <CardTitle>Quick Actions</CardTitle>
+                <div className="flex gap-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => window.open(splunkUrl, "_blank", "noopener,noreferrer")}
+                  >
+                    Take Me to Splunk
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => window.open(cloudwatchUrl, "_blank", "noopener,noreferrer")}
+                  >
+                    Take Me to Cloud Watch
+                  </Button>
+                </div>
               </CardHeader>
               <CardContent>
                 <div className="flex items-center justify-between mb-3">
