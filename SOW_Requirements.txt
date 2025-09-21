@@ -351,8 +351,6 @@ Fix below defects:
  
  --
  
-At this point Credit over , need to upgrade . Post payment we can implement the feature. 
- 
 Add 2 buttons for ops user and put the buttons in Quick action Card
 
  
@@ -361,3 +359,19 @@ Add 2 buttons for ops user and put the buttons in Quick action Card
 2. Take me to Cloud watch :  by Clicking on this button , control should take user to open browser with AWS Cloud watch application open to do cloud watch related operations. Keep the splunk url configurable so that as per the need , we should be able to change the URL in the config and re deploy the application and the change should take effect .
 
 3. After doing the change update the readme mentioning the configuration related details and how to update the URLs when ever needed.
+
+----
+
+Put the splunk and cloud watch buttons next to Quick action Text to the right . Putting it below makes the section bigger.
+
+--------------------------------------------------------------------------------------------
+Implemented all the above points till 09/21
+===================================================================================================
+
+At this point Credit over , need to upgrade . Post payment we can implement the feature. - 09/21
+
+Need to revert to : ccef5fa21ae05ed5b1cda80a8afaa895289455e7
+https://github.com/mahendra1044/employee-identity-portal/commit/ccef5fa21ae05ed5b1cda80a8afaa895289455e7
+
+Only file changed : src/app/page.tsx
+and readme was updated in : https://github.com/mahendra1044/employee-identity-portal/commit/5e32890c5102e3f424bd86a050383be47d67ac54
